@@ -44,7 +44,6 @@ function positiveNumbers(arr) {
     for (const n of arr) {
         if (n > 0) positives.push(n);
     }
-    
     return positives;
 }
 
