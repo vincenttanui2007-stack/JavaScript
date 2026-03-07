@@ -1,252 +1,276 @@
-// collection of utility functions for array and string tasks
+﻿// collection of utility functions for array and string tasks
+// variable names are intentionally verbose for clarity
 
 // 1. sumArray: returns the sum of all numbers in an array
-function sumArray(numbers) {
-    let total = 0;
-    for (const n of numbers) {
-        total += n;
+function sumArray(numberList) {
+    let sumTotal = 0;
+    for (const individualNumber of numberList) {
+        sumTotal += individualNumber;
     }
-    return total;
+    return sumTotal;
 }
-console.log(sumArray([1, 2, 3, 4])); 
+console.log(sumArray([1, 2, 3, 4]));
 
 // 2. maxInArray: returns the largest number in an array
-function maxInArray(arr) {
-    if (arr.length === 0) return undefined;
-    let max = arr[0];
-    for (const n of arr) {
-        if (n > max) max = n;
+function maxInArray(numberArray) {
+    if (numberArray.length === 0) return undefined;
+    let currentMax = numberArray[0];
+    for (const individualNumber of numberArray) {
+        if (individualNumber > currentMax) currentMax = individualNumber;
     }
-    return max;
+    return currentMax;
 }
 console.log(maxInArray([1, 5, 3, 9, 2]));
 
 // 3. countEvenNumbers: counts how many even numbers are in an array
-function countEvenNumbers(arr) {
-    let count = 0;
-    for (const n of arr) {
-        if (n % 2 === 0) count++;
+function countEvenNumbers(numberArray) {
+    let evenCount = 0;
+    for (const individualNumber of numberArray) {
+        if (individualNumber % 2 === 0) evenCount++;
     }
-    return count;
+    return evenCount;
 }
+console.log(countEvenNumbers([1, 2, 3, 4, 5, 6]));
 
 // 4. indexOfFirstNegative: returns index of first negative or -1 if none
-function indexOfFirstNegative(arr) {
-    for (let i = 0; i < arr.length; i++) {
-        if (arr[i] < 0) return i;
+function indexOfFirstNegative(numberArray) {
+    for (let currentIndex = 0; currentIndex < numberArray.length; currentIndex++) {
+        if (numberArray[currentIndex] < 0) return currentIndex;
     }
     return -1;
 }
+console.log(indexOfFirstNegative([1, 2, -3, 4]));
 
 // 5. positiveNumbers: returns a new array with only positive numbers
-function positiveNumbers(arr) {
-    const positives = [];
-    for (const n of arr) {
-        if (n > 0) positives.push(n);
+function positiveNumbers(numberArray) {
+    const positiveList = [];
+    for (const individualNumber of numberArray) {
+        if (individualNumber > 0) positiveList.push(individualNumber);
     }
-    return positives;
+    return positiveList;
 }
+console.log(positiveNumbers([-1, 2, -3, 4]));
 
 // 6. existsInArray: checks if a given number exists in an array
-function existsInArray(arr, num) {
-    for (const n of arr) {
-        if (n === num) return true;
+function existsInArray(numberArray, targetNumber) {
+    for (const individualNumber of numberArray) {
+        if (individualNumber === targetNumber) return true;
     }
     return false;
 }
+console.log(existsInArray([1, 2, 3], 2));
 
 // 7. minInArray: returns the smallest number in an array
-function minInArray(arr) {
-    if (arr.length === 0) return undefined;
-    let min = arr[0];
-    for (const n of arr) {
-        if (n < min) min = n;
+function minInArray(numberArray) {
+    if (numberArray.length === 0) return undefined;
+    let currentMin = numberArray[0];
+    for (const individualNumber of numberArray) {
+        if (individualNumber < currentMin) currentMin = individualNumber;
     }
-    return min;
+    return currentMin;
 }
+console.log(minInArray([5, 2, 8, 1]));
 
 // 8. countOccurrences: counts how many times a specific value appears in an array
-function countOccurrences(arr, value) {
-    let count = 0;
-    for (const item of arr) {
-        if (item === value) count++;
+function countOccurrences(itemArray, targetValue) {
+    let occurrenceCount = 0;
+    for (const element of itemArray) {
+        if (element === targetValue) occurrenceCount++;
     }
-    return count;
+    return occurrenceCount;
 }
+console.log(countOccurrences([1, 2, 2, 3, 2], 2));
 
 // 9. allGreaterThanTen: returns true if all numbers are > 10
-function allGreaterThanTen(arr) {
-    for (const n of arr) {
-        if (n <= 10) return false;
+function allGreaterThanTen(numberArray) {
+    for (const individualNumber of numberArray) {
+        if (individualNumber <= 10) return false;
     }
     return true;
 }
+console.log(allGreaterThanTen([15, 20, 11]));
 
 // 10. sumOddNumbers: sum of all odd numbers in an array
-function sumOddNumbers(arr) {
-    let sum = 0;
-    for (const n of arr) {
-        if (n % 2 !== 0) sum += n;
+function sumOddNumbers(numberArray) {
+    let oddSum = 0;
+    for (const individualNumber of numberArray) {
+        if (individualNumber % 2 !== 0) oddSum += individualNumber;
     }
-    return sum;
+    return oddSum;
 }
+console.log(sumOddNumbers([1, 2, 3, 4, 5]));
 
 // 11. averageArray: returns the average of the numbers in an array
-function averageArray(arr) {
-    if (arr.length === 0) return undefined;
-    return sumArray(arr) / arr.length;
+function averageArray(numberArray) {
+    if (numberArray.length === 0) return undefined;
+    return sumArray(numberArray) / numberArray.length;
 }
+console.log(averageArray([2, 4, 6]));
 
 // 12. rangeDifference: difference between largest and smallest numbers
-function rangeDifference(arr) {
-    if (arr.length === 0) return undefined;
-    return maxInArray(arr) - minInArray(arr);
+function rangeDifference(numberArray) {
+    if (numberArray.length === 0) return undefined;
+    return maxInArray(numberArray) - minInArray(numberArray);
 }
+console.log(rangeDifference([1, 5, 3, 9]));
 
 // 13. doubleArray: returns new array with all numbers multiplied by 2
-function doubleArray(arr) {
-    const result = [];
-    for (const n of arr) {
-        result.push(n * 2);
+function doubleArray(numberArray) {
+    const doubledList = [];
+    for (const individualNumber of numberArray) {
+        doubledList.push(individualNumber * 2);
     }
-    return result;
+    return doubledList;
 }
+console.log(doubleArray([1, 2, 3]));
 
 // 14. lastElement: returns the last element of an array
-function lastElement(arr) {
-    if (arr.length === 0) return undefined;
-    return arr[arr.length - 1];
+function lastElement(elementArray) {
+    if (elementArray.length === 0) return undefined;
+    return elementArray[elementArray.length - 1];
 }
+console.log(lastElement([1, 2, 3, 4]));
 
 // 15. foundAtEvenIndex: true if number found at an even index
-function foundAtEvenIndex(arr, num) {
-    for (let i = 0; i < arr.length; i += 2) {
-        if (arr[i] === num) return true;
+function foundAtEvenIndex(elementArray, targetElement) {
+    for (let evenIndex = 0; evenIndex < elementArray.length; evenIndex += 2) {
+        if (elementArray[evenIndex] === targetElement) return true;
     }
     return false;
 }
+console.log(foundAtEvenIndex([10, 20, 30, 40], 30));
 
 // 16. countGreaterThan: counts how many numbers are greater than a given value
-function countGreaterThan(arr, value) {
-    let count = 0;
-    for (const n of arr) {
-        if (n > value) count++;
+function countGreaterThan(numberArray, thresholdValue) {
+    let greaterCount = 0;
+    for (const individualNumber of numberArray) {
+        if (individualNumber > thresholdValue) greaterCount++;
     }
-    return count;
+    return greaterCount;
 }
+console.log(countGreaterThan([1, 5, 3, 8, 2], 3));
 
 // 17. sumAtEvenIndexes: sum of numbers at even indexes
-function sumAtEvenIndexes(arr) {
-    let sum = 0;
-    for (let i = 0; i < arr.length; i += 2) {
-        sum += arr[i];
+function sumAtEvenIndexes(numberArray) {
+    let evenIndexSum = 0;
+    for (let evenIndex = 0; evenIndex < numberArray.length; evenIndex += 2) {
+        evenIndexSum += numberArray[evenIndex];
     }
-    return sum;
+    return evenIndexSum;
 }
+console.log(sumAtEvenIndexes([10, 20, 30, 40, 50]));
 
 // 18. isSortedAscending: returns true if array is sorted in ascending order
-function isSortedAscending(arr) {
-    for (let i = 1; i < arr.length; i++) {
-        if (arr[i] < arr[i - 1]) return false;
+function isSortedAscending(numberSequence) {
+    for (let sequenceIndex = 1; sequenceIndex < numberSequence.length; sequenceIndex++) {
+        if (numberSequence[sequenceIndex] < numberSequence[sequenceIndex - 1]) return false;
     }
     return true;
 }
+console.log(isSortedAscending([1, 2, 3, 4]));
 
 // 19. secondLargest: returns the second largest number in an array
-function secondLargest(arr) {
-    if (arr.length < 2) return undefined;
-    let largest = -Infinity;
-    let second = -Infinity;
-    for (const n of arr) {
-        if (n > largest) {
-            second = largest;
-            largest = n;
-        } else if (n > second && n < largest) {
-            second = n;
+function secondLargest(numberArray) {
+    if (numberArray.length < 2) return undefined;
+    let largestValue = -Infinity;
+    let secondLargestValue = -Infinity;
+    for (const individualNumber of numberArray) {
+        if (individualNumber > largestValue) {
+            secondLargestValue = largestValue;
+            largestValue = individualNumber;
+        } else if (individualNumber > secondLargestValue && individualNumber < largestValue) {
+            secondLargestValue = individualNumber;
         }
     }
-    return second === -Infinity ? undefined : second;
+    return secondLargestValue === -Infinity ? undefined : secondLargestValue;
 }
+console.log(secondLargest([5, 2, 8, 1, 9]));
 
 // 20. countPositiveEven: number of elements that are both positive and even
-function countPositiveEven(arr) {
-    let count = 0;
-    for (const n of arr) {
-        if (n > 0 && n % 2 === 0) count++;
+function countPositiveEven(numberArray) {
+    let positiveEvenCount = 0;
+    for (const individualNumber of numberArray) {
+        if (individualNumber > 0 && individualNumber % 2 === 0) positiveEvenCount++;
     }
-    return count;
+    return positiveEvenCount;
 }
+console.log(countPositiveEven([2, -4, 6, -3, 8]));
 
 // 21. countChar: counts how many times a specific character appears in a string
-function countChar(str, char) {
-    let count = 0;
-    for (const c of str) {
-        if (c === char) count++;
+function countChar(inputString, character) {
+    let characterCount = 0;
+    for (const currentChar of inputString) {
+        if (currentChar === character) characterCount++;
     }
-    return count;
+    return characterCount;
 }
+console.log(countChar("hello", "l"));
 
 // 22. countVowels: returns the number of vowels in a string
-function countVowels(str) {
-    const vowels = 'aeiouAEIOU';
-    let count = 0;
-    for (const c of str) {
-        if (vowels.includes(c)) count++;
+function countVowels(inputString) {
+    const vowelsString = 'aeiouAEIOU';
+    let vowelCount = 0;
+    for (const currentChar of inputString) {
+        if (vowelsString.includes(currentChar)) vowelCount++;
     }
-    return count;
+    return vowelCount;
 }
+console.log(countVowels("Hello"));
 
 // 23. reverseString: reverses a string
-function reverseString(str) {
-    let reversed = '';
-    for (let i = str.length - 1; i >= 0; i--) {
-        reversed += str[i];
+function reverseString(inputString) {
+    let reversedString = '';
+    for (let positionIndex = inputString.length - 1; positionIndex >= 0; positionIndex--) {
+        reversedString += inputString[positionIndex];
     }
-    return reversed;
+    return reversedString;
 }
+console.log(reverseString("hello"));
 
 // 24. isPalindrome: checks if string reads the same forwards/backwards
-function isPalindrome(str) {
-    const rev = reverseString(str);
-    return str === rev;
+function isPalindrome(inputString) {
+    const reversedString = reverseString(inputString);
+    return inputString === reversedString;
 }
+console.log(isPalindrome("racecar"));
 
 // 25. countWords: counts number of words separated by single space
-function countWords(str) {
-    if (str.length === 0) return 0;
-    // trim to avoid leading/trailing spaces affecting count
-    const trimmed = str.trim();
-    if (trimmed === '') return 0;
-    return trimmed.split(' ').length;
+function countWords(inputString) {
+    if (inputString.length === 0) return 0;
+    const trimmedString = inputString.trim();
+    if (trimmedString === '') return 0;
+    return trimmedString.split(' ').length;
 }
-
-// export functions if running in Node environment
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-        sumArray,
-        maxInArray,
-        countEvenNumbers,
-        indexOfFirstNegative,
-        positiveNumbers,
-        existsInArray,
-        minInArray,
-        countOccurrences,
-        allGreaterThanTen,
-        sumOddNumbers,
-        averageArray,
-        rangeDifference,
-        doubleArray,
-        lastElement,
-        foundAtEvenIndex,
-        countGreaterThan,
-        sumAtEvenIndexes,
-        isSortedAscending,
-        secondLargest,
-        countPositiveEven,
-        countChar,
-        countVowels,
-        reverseString,
-        isPalindrome,
-        countWords,
-    };
+console.log(countWords("hello world test"));
+// 26. primeNumbersInArray: returns array of all prime numbers found in input array
+function primeNumbersInArray(numberArray) {
+    const primeList = [];
+    for (const numberToCheck of numberArray) {
+        let isPrimeFlag = true;
+        if (numberToCheck <= 1) {
+            isPrimeFlag = false;
+        } else {
+            for (let divisorValue = 2; divisorValue <= Math.sqrt(numberToCheck); divisorValue++) {
+                if (numberToCheck % divisorValue === 0) {
+                    isPrimeFlag = false;
+                    break;
+                }
+            }
+        }
+        if (isPrimeFlag) {
+            primeList.push(numberToCheck);
+        }
+    }
+    return primeList;
 }
+console.log(primeNumbersInArray([2, 3, 4, 5, 6, 7, 8, 9, 10]));
+// 27. checks if a number is palindrome
+//palindrome is a number that reads the same forwards and backwards, like 121 or 1331
+function isNumberPalindrome(numberToCheck) {
+    const numberString = numberToCheck.toString();
+    return isPalindrome(numberString);
+}
+console.log(isNumberPalindrome(121));
+console.log(isNumberPalindrome(123));
+console.log(isNumberPalindrome(134241));
+console.log(isNumberPalindrome(1331));
